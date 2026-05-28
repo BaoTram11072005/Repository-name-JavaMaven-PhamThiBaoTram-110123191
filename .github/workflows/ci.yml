@@ -1,0 +1,32 @@
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai dat JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Chay Unit Test
+        run: |
+          cd ptbacnhat
+          mvn clean test
+
+      - name: Chay chuong trinh
+        run: |
+          cd ptbacnhat
+          mvn exec:java -Dexec.mainClass="com.example.App"
